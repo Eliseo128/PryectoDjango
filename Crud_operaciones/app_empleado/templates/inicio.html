@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="text-secondary text-center">Lista de Empleados</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="table-responsive glass-panel table-custom-rounded p-3">
+            <!-- Tabla con bordes y colores suaves de Bootstrap -->
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Departamento</th>
+                        <th>Trabaja</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Ciclo for en Django Template Language (DTL) para recorrer empleados -->
+                    {% for empleado in empleados %}
+                    <tr class="text-center">
+                        <td>{{ empleado.id_empleado }}</td>
+                        <td>{{ empleado.nombre }}</td>
+                        <td>{{ empleado.telefono }}</td>
+                        <td>{{ empleado.direccion }}</td>
+                        <td>{{ empleado.departamento }}</td>
+                        <td>
+                            {% if empleado.trabaja %}
+                                <span class="badge bg-success">Sí</span>
+                            {% else %}
+                                <span class="badge bg-danger">No</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <!-- Botón para Editar -->
+                            <a href="{% url 'actualizar_empleado' empleado.id_empleado %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <!-- Botón para Borrar -->
+                            <a href="{% url 'borrar_empleado' empleado.id_empleado %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Seguro que deseas eliminar este empleado?');">Borrar</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <!-- Caso en el que no haya ningún empleado en la base de datos -->
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No hay empleados registrados o activos actualmente.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

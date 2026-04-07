@@ -1,0 +1,28 @@
+<!-- Menú de navegación usando diseño Glassmorphism premium -->
+<nav class="navbar navbar-expand-lg navbar-light glass-panel sticky-top border-0 mb-4">
+    <div class="container">
+      <!-- Título principal en el menú -->
+      <a class="navbar-brand" href="{% url 'inicio' %}">Sistema de Administración de Empleado</a>
+      
+      <!-- Botón para pantallas pequeñas (celulares) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <!-- Opciones del menú -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'inicio' %}">Inicio / Ver Tabla</a>
+          </li>
+          <li class="nav-item d-flex align-items-center">
+            <a class="btn btn-light btn-sm ms-2 fw-bold text-dark" href="{% url 'agregar_empleado' %}">Agregar Empleado</a>
+          </li>
+          <li class="nav-item">
+            <!-- Redirige al administrador de Django -->
+            <a class="nav-link text-warning ms-3" href="/admin/">Admin</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+</nav>

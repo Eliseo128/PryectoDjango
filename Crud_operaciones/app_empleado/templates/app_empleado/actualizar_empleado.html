@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card glass-panel border-0 mb-5">
+            <div class="card-header bg-dark text-warning text-center rounded-top py-3">
+                <h4 class="mb-0 fw-bold">Actualizar Empleado</h4>
+            </div>
+            <div class="card-body px-4 py-4">
+                <!-- El action apunta a nuestra URL realizar_actualizacion_empleado enviando el ID -->
+                <form action="{% url 'realizar_actualizacion_empleado' empleado.id_empleado %}" method="POST">
+                    <!-- Token csrf necesario por seguridad en Django -->
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label text-secondary">Nombre Completo:</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control focus-ring" value="{{ empleado.nombre }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_empleado_vista" class="form-label text-secondary">ID de Empleado (No editable):</label>
+                        <!-- Se deshabilita para evitar que cambien el ID principal por error -->
+                        <input type="text" id="id_empleado_vista" class="form-control" value="{{ empleado.id_empleado }}" disabled>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label text-secondary">Teléfono:</label>
+                        <input type="text" id="telefono" name="telefono" maxlength="10" class="form-control focus-ring" value="{{ empleado.telefono }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="direccion" class="form-label text-secondary">Dirección:</label>
+                        <input type="text" id="direccion" name="direccion" class="form-control focus-ring" value="{{ empleado.direccion }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="departamento" class="form-label text-secondary">Departamento:</label>
+                        <input type="text" id="departamento" name="departamento" class="form-control focus-ring" value="{{ empleado.departamento }}" required>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <!-- Marcamos la casilla si empleado.trabaja es Verdadero usando if de plantilla -->
+                        <input type="checkbox" id="trabaja" name="trabaja" class="form-check-input" {% if empleado.trabaja %}checked{% endif %}>
+                        <label class="form-check-label text-secondary" for="trabaja">¿Trabaja actualmente?</label>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning text-dark fw-bold">Actualizar Datos</button>
+                        <a href="{% url 'inicio' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

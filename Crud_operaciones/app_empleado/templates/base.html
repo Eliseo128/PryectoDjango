@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Administración de Empleados</title>
+    <!-- Incluimos Bootstrap CSS desde su CDN para estilos rápidos y suaves -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos modernos y Premium */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Gradiente suave animado de fondo */
+            background: linear-gradient(-45deg, #f0f4f8, #d9e2ec, #bcccdc, #9fb3c8);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #102a43;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        main {
+            flex: 1; 
+        }
+
+        /* Glassmorphism para Navbar y Tarjetas */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        /* Micro-animaciones para elementos vitales */
+        .btn {
+            transition: all 0.3s ease;
+            border-radius: 8px; /* Bordes más redondeados */
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        table tbody tr {
+            transition: all 0.2s ease;
+        }
+        table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            transform: scale(1.01);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Estilos de tabla enriquecida */
+        .table-custom-rounded {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Incluimos el bloque 'header' (puede estar vacío o tener el navbar) -->
+    {% include 'header.html' %}
+    {% include 'navbar.html' %}
+
+    <!-- Contenedor principal donde se inyectará el contenido de otras páginas -->
+    <main class="container mt-4 mb-5 pb-5">
+        {% block content %}
+        <!-- Aquí va el contenido específico de cada página -->
+        {% endblock %}
+    </main>
+
+    <!-- Incluimos el pie de página -->
+    {% include 'footer.html' %}
+
+    <!-- Incluimos Bootstrap JS para funciones interactivas como menús desplegables -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
